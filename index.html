@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Practice Hub</title>
+<style>
+:root{--bg:#f3f6f7;--ink:#17222b;--mute:#586873;--line:#d3dcdf;--link:#0a5aa3;--board:#134e45;--boardt:#f1f7f5;--panel:#ffffff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1517;--ink:#e4eeee;--mute:#9bb0b3;--line:#273538;--link:#8cc4f5;--board:#0b332d;--boardt:#eaf4f1;--panel:#162124;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1517;--ink:#e4eeee;--mute:#9bb0b3;--line:#273538;--link:#8cc4f5;--board:#0b332d;--boardt:#eaf4f1;--panel:#162124;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--link)}a:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.top{background:var(--board);color:var(--boardt)}
+.bar{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.brand{font:700 1.15rem/1.2 "Iowan Old Style","Palatino Linotype",Georgia,serif;color:var(--boardt);text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:2px 6px}
+details.dd{position:relative}
+summary{list-style:none;cursor:pointer;padding:8px 12px;border-radius:6px}summary::-webkit-details-marker{display:none}
+summary:hover,details[open]>summary{background:rgba(255,255,255,.14)}
+details.dd ul{position:absolute;z-index:5;left:0;top:100%;min-width:260px;max-width:calc(100vw - 40px);margin:2px 0 0;padding:6px;list-style:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+details.dd li a{display:block;padding:8px 10px;border-radius:6px;color:var(--ink);text-decoration:none}
+details.dd li a:hover{background:var(--bg);text-decoration:underline}
+.soon{padding:8px 10px;color:var(--mute)}
+main{max-width:900px;margin:0 auto;padding:36px 20px 56px}
+h1{font:700 2.5rem/1.1 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:0 0 6px;max-width:16ch}
+.sub{margin:0 0 6px;color:var(--mute);font-size:1.05rem}.wel{margin:0 0 40px;max-width:52ch}
+section{margin:0 0 38px}
+h2{font:700 1.5rem/1.2 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:0 0 4px;padding-top:14px;border-top:3px solid var(--board)}
+.intro{margin:0 0 10px;color:var(--mute);max-width:60ch}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+.list a{font-weight:600;font-size:1.08rem}
+.list span{display:block;color:var(--mute);font-size:.95rem}
+.empty{color:var(--mute);margin:8px 0 0}
+footer{max-width:900px;margin:0 auto;padding:0 20px 32px;color:var(--mute);font-size:.9rem}
+</style></head><body>
+<header class="top"><div class="bar"><a class="brand" id="brand" href="./">English Practice Hub</a><nav id="menu" aria-label="Main menu"></nav></div></header>
+<main><h1 id="h1"></h1><p class="sub" id="sub"></p><p class="wel" id="wel"></p><div id="sections"></div></main>
+<footer><p>Practice questions come from the College Board SAT Suite Question Bank and are used here for classroom practice.</p></footer>
+<script src="links.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const a=i=>`<a href="${esc(i.url)}"${/^https?:/i.test(i.url)?' target="_blank" rel="noopener"':""}>${esc(i.title)}</a>`;
+if(typeof SITE==="undefined"||typeof SECTIONS==="undefined"){$("#sections").innerHTML='<p class="empty">The links file could not be loaded. Check that links.js is in the same folder as index.html.</p>'}
+else{
+ document.title=SITE.title;$("#brand").textContent=SITE.title;$("#h1").textContent=SITE.title;$("#sub").textContent=SITE.subtitle||"";$("#wel").textContent=SITE.welcome||"";
+ $("#menu").innerHTML=SECTIONS.map(s=>`<details class="dd"><summary>${esc(s.name)}</summary><ul>${s.items.length?s.items.map(i=>`<li>${a(i)}</li>`).join(""):'<li class="soon">Coming soon</li>'}</ul></details>`).join("");
+ $("#sections").innerHTML=SECTIONS.map(s=>`<section><h2>${esc(s.name)}</h2>${s.intro?`<p class="intro">${esc(s.intro)}</p>`:""}${s.items.length?`<ul class="list">${s.items.map(i=>`<li>${a(i)}${i.note?`<span>${esc(i.note)}</span>`:""}</li>`).join("")}</ul>`:'<p class="empty">Coming soon.</p>'}</section>`).join("");
+ document.addEventListener("click",e=>document.querySelectorAll("details.dd[open]").forEach(d=>{if(!d.contains(e.target))d.open=false}));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll("details.dd[open]").forEach(d=>d.open=false)});
+}
+</script></body></html>
