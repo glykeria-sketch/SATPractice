@@ -6,12 +6,12 @@
 const SCORE_FORM={
   url:"",   // example: "https://docs.google.com/forms/d/e/1FAIpQLSf.../formResponse"
   fields:{
-    name:"",     // Student name         example: "entry.1234567890"
-    cls:"",      // Class
-    test:"",     // Test name
-    score:"",    // Number correct
-    total:"",    // Number of questions
-    detail:"",   // Score for each skill
-    missed:""    // Questions missed
+    name:"",     // Student name  "entry.11"
+    cls:"",      // Class "entry.22"
+    test:"",     // Test name "entry.33"
+    score:"",    // Number correct "entry.44"
+    total:"",    // Number of questions "entry.55"
+    detail:"",   // Score for each skill "entry.66"
+    missed:""    // Questions missed "entry.77"
   }
 };
