@@ -30,5 +30,7 @@ const SECTIONS=[
     // {title:"Fragments, run-ons, and comma splices", url:"grammar-booklet.pdf", note:"Worksheet."},
   ]},
   {name:"More", intro:"", items:[
+  ]},
+  {name:"Vocabulary practice", intro:"", items:[
   ]}
 ];
